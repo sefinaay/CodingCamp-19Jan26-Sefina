@@ -7,18 +7,134 @@
 
     <!-- CSS External File -->
     <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 
 <body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="hero-header">
+            <div class="hero-content">
+                <div class="hero-left">
+                    <h1 class="hero-title">What's<br>Can I Do</h1>
+                    <p class="hero-subtitle">Everything you need to get done in one place.</p>
+                </div>
+                
+                <div class="hero-right">
+                    <div class="hero-image">
+                        <img src="img/gambar.png" alt="Hero Illustration">
+                    </div>
+                </div>
+            </div>
+        </header>
     
-    <!-- Header Section -->
-    <header></header>
+        <!-- Main Content Section -->
+        <main class="main-wrapper">
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <h2 class="section-title">Filter Tasks</h2>
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">All</button>
+                    <button class="filter-tab" data-filter="today">Today</button>
+                    <button class="filter-tab" data-filter="upcoming">Upcoming</button>
+                    <button class="filter-tab" data-filter="completed">Completed</button>
+            </div>
 
-    <!-- Main Content Section -->
-    <main></main>
+            <!-- Task List Display -->
+            <div class="task-list-container">
+                <div class="task-list-header">
+                    <h2 class="task-list-title">Your Tasks</h2>
+                    <span class="task-count" id="taskCount">0 tasks</span>
+                </div>
+                
+                <div id="taskList" class="task-list">
+                    <!-- Tasks will be dynamically added here -->
+                </div>
 
-    <!-- Footer Section -->
-    <footer></footer>
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">✓</div>
+                    <p class="empty-text">No tasks yet.</p>
+                </div>
+
+                <div class="action-buttons">
+                        <button type="button" class="btn-action btn-delete-all">
+                            Delete All
+                        </button>
+                </div>
+            </div>
+
+            <!-- Add Task Section -->
+            <div class="add-task-section">
+                <form id="taskForm" class="task-form active">
+                    <div class="form-group">
+                        <label for="taskInput" class="form-label">
+                            Task Description
+                        </label>
+                        <input 
+                            type="text" 
+                            id="taskInput" 
+                            class="form-input" 
+                            placeholder="Enter your task..."
+                            required
+                        >
+                        <span class="error-message" id="taskError"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dateInput" class="form-label">
+                            Due Date
+                        </label>
+                        <input 
+                            type="date" 
+                            id="dateInput" 
+                            class="form-input" 
+                            required
+                        >
+                        <span class="error-message" id="dateError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoryInput" class="form-label">
+                            Category
+                        </label>
+                        <select id="categoryInput" class="form-input">
+                            <option value="Personal">Personal</option>
+                            <option value="Work">Work</option>
+                            <option value="Health">Health</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="priorityInput" class="form-label">
+                            Priority
+                        </label>
+                        <select id="priorityInput" class="form-input">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn-add-task btn-action">
+                        <span class="btn-icon">+</span>
+                        Add Task
+                    </button>
+
+                    
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="footer">
+            <p>© 2024 Todo-List. All rights reserved.</p>
+        </footer>
+    </div>
 
     <!-- Javascript File -->
     <script src="js/script.js"></script>
